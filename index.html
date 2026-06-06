@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enchanted Love Garden 🌹</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background: radial-gradient(circle at 50% 30%, #3b1e6e 0%, #130722 60%, #030008 100%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    position:relative;
+}
+
+/* Glowing Celestial Moon */
+.moon{
+    position:absolute;
+    top:40px;
+    right:50px;
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#fffdeb;
+    box-shadow: 0 0 40px #fff, 0 0 80px rgba(230, 180, 255, 0.4);
+    z-index: 1;
+}
+
+/* Twinkling Ambient Stars */
+.star{
+    position:absolute;
+    color:white;
+    animation:twinkle 2.5s infinite alternate;
+    z-index: 0;
+}
+@keyframes twinkle{
+    from{opacity:.1; transform: scale(0.7);}
+    to{opacity:1; transform: scale(1.3);}
+}
+
+/* User Interface Layer */
+.container{
+    position:relative;
+    z-index:100;
+    text-align:center;
+    margin-bottom: 260px; 
+}
+
+.title{
+    font-size:3.5rem;
+    color:white;
+    margin-bottom:10px;
+    text-shadow:0 0 25px rgba(255, 46, 99, 0.9);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.subtitle{
+    color:#ffd9f0;
+    margin-bottom:30px;
+    font-size:1.1rem;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+}
+
+button {
+    padding:18px 45px;
+    border:none;
+    border-radius:60px;
+    font-size:18px;
+    font-weight: bold;
+    cursor:pointer;
+    color:white;
+    background: linear-gradient(45deg, #d61c4e, #ff6b8b, #ff174f);
+    background-size: 200% auto;
+    box-shadow: 0 0 25px rgba(214, 28, 78, 0.5);
+    transition: .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+button:hover:not(:disabled){
+    transform:scale(1.06) translateY(-2px);
+    background-position: right center;
+    box-shadow: 0 0 35px rgba(214, 28, 78, 0.8);
+}
+
+button:disabled {
+    background: #332b3a;
+    color: #666;
+    box-shadow: none;
+    cursor: default;
+    transform: none;
+}
+
+/* THE DYNAMIC GARDEN MATRIX */
+.garden-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 350px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.generated-rose {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.stem-dynamic {
+    width: 7px;
+    height: 0px; 
+    background: linear-gradient(to right, #116936, #22b15b, #0d522a);
+    border-radius: 4px;
+    transition: height 2.5s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+}
+
+/* ADVANCED RE-DESIGNED 3D ROSE HEAD */
+.rose-head {
+    width: 80px;
+    height: 80px;
+    position: absolute;
+    transform: scale(0); 
+    transition: transform 2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Realism Petals Component using Overlapping Nested Spheres */
+.petal-premium {
+    position: absolute;
+    background: radial-gradient(circle at center, #ff4d6d 0%, #c9184a 70%, #800f2f 100%);
+    border-radius: 50% 50% 45% 45%;
+    box-shadow: 
+        inset 0 4px 6px rgba(255,255,255,0.3),
+        inset 0 -6px 10px rgba(0,0,0,0.4),
+        0 6px 12px rgba(0,0,0,0.3);
+    transform-origin: center bottom;
+    transition: all 1.5s ease;
+}
+
+/* Outer Base Layers (Largest) */
+.p-outer-1 { width: 75px; height: 75px; left: 25px; bottom: 25px; transform: rotate(0deg); opacity: 0.95; }
+.p-outer-2 { width: 75px; height: 75px; left: 25px; bottom: 25px; transform: rotate(72deg); opacity: 0.95; }
+.p-outer-3 { width: 75px; height: 75px; left: 25px; bottom: 25px; transform: rotate(144deg); opacity: 0.95; }
+.p-outer-4 { width: 75px; height: 75px; left: 25px; bottom: 25px; transform: rotate(216deg); opacity: 0.95; }
+.p-outer-5 { width: 75px; height: 75px; left: 25px; bottom: 25px; transform: rotate(288deg); opacity: 0.95; }
+
+/* Mid Bloom Transition Layers */
+.p-mid-1 { width: 60px; height: 60px; left: 32px; bottom: 32px; transform: rotate(36deg); background: radial-gradient(circle at center, #ff758f, #ff4d6d, #a4133c); }
+.p-mid-2 { width: 60px; height: 60px; left: 32px; bottom: 32px; transform: rotate(108deg); background: radial-gradient(circle at center, #ff758f, #ff4d6d, #a4133c); }
+.p-mid-3 { width: 60px; height: 60px; left: 32px; bottom: 32px; transform: rotate(180deg); background: radial-gradient(circle at center, #ff758f, #ff4d6d, #a4133c); }
+.p-mid-4 { width: 60px; height: 60px; left: 32px; bottom: 32px; transform: rotate(252deg); background: radial-gradient(circle at center, #ff758f, #ff4d6d, #a4133c); }
+.p-mid-5 { width: 60px; height: 60px; left: 32px; bottom: 32px; transform: rotate(324deg); background: radial-gradient(circle at center, #ff758f, #ff4d6d, #a4133c); }
+
+/* Tightly Wound Inner Core */
+.p-core-1 { width: 42px; height: 48px; left: 41px; bottom: 38px; transform: rotate(15deg); border-radius: 60% 60% 40% 40%; background: #9b0026; }
+.p-core-2 { width: 42px; height: 48px; left: 41px; bottom: 38px; transform: rotate(135deg); border-radius: 60% 60% 40% 40%; background: #80001d; }
+.p-core-3 { width: 42px; height: 48px; left: 41px; bottom: 38px; transform: rotate(255deg); border-radius: 60% 60% 40% 40%; background: #5c0011; }
+.p-center-bud {
+    width: 24px;
+    height: 32px;
+    background: linear-gradient(135deg, #47000b, #700014);
+    border-radius: 50% 50% 40% 40%;
+    position: absolute;
+    bottom: 46px;
+    left: 50px;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.8);
+}
+
+/* Organic Leaves with Vein Effects */
+.leaf-premium {
+    position: absolute;
+    width: 32px;
+    height: 18px;
+    background: linear-gradient(135deg, #1b9949, #0d5c2a);
+    border-radius: 100% 0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.lf-left { left: -31px; transform: rotate(-25deg); }
+.lf-right { right: -31px; transform: scaleX(-1) rotate(-25deg); }
+
+/* Overlays & Interactive Particles */
+.love-note {
+    position:absolute;
+    padding:12px 24px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(16px);
+    border-radius: 30px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+    animation: popup 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    z-index: 150;
+}
+@keyframes popup{
+    from{ opacity:0; transform:scale(.5) translateY(40px); }
+    to{ opacity:1; transform:scale(1) translateY(0); }
+}
+
+.butterfly {
+    position:absolute;
+    font-size:26px;
+    z-index:105;
+    animation: fly-track 8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes fly-track {
+    0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity:0; }
+    15% { opacity: 1; }
+    50% { transform: translateY(30vh) translateX(80px) rotate(15deg); }
+    100% { transform: translateY(-110vh) translateX(-100px) rotate(-15deg); opacity:0; }
+}
+
+.sparkle {
+    position:absolute;
+    font-size:18px;
+    animation: float-up-glow 4s ease-out forwards;
+    z-index: 50;
+}
+@keyframes float-up-glow {
+    0% { transform: translateY(0) scale(0.4) rotate(0deg); opacity:0; }
+    20% { opacity: 1; filter: drop-shadow(0 0 8px #fff); }
+    100% { transform: translateY(-350px) scale(1.3) rotate(180deg); opacity:0; }
+}
+
+.teddy {
+    position:absolute;
+    bottom:-200px;
+    left:50px;
+    font-size:95px;
+    transition: 2.5s cubic-bezier(0.1, 0.8, 0.2, 1);
+    z-index:80;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.4));
+}
+
+/* Elegant Pop-up Message Panel */
+.final-message {
+    position:absolute;
+    bottom:40px;
+    width:85%;
+    max-width:550px;
+    padding:25px;
+    background: rgba(14, 6, 26, 0.85);
+    border: 1px solid rgba(255, 77, 109, 0.35);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    color: white;
+    font-size: 16px;
+    text-align: center;
+    line-height: 1.7;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 2.2s cubic-bezier(0.1, 0.8, 0.2, 1);
+    z-index: 200;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<div class="container">
+    <h1 class="title">Enchanted Love Garden 🌹</h1>
+    <p class="subtitle">A dynamic ecosystem of highly-detailed procedural roses</p>
+    <button onclick="bloomGarden()" id="btn">❤️ Sprout the Rose Garden</button>
+</div>
+
+<div class="garden-floor" id="gardenFloor"></div>
+
+<div class="teddy" id="teddy">🧸</div>
+
+<div class="final-message" id="finalMessage">
+    🌹 <b>An entire garden grown out of thoughts of you.</b><br>
+    ✨ Notice the premium overlapping petals—crafted with care, just like our memories.<br>
+    ❤️ Let the atmosphere remind you of how beautiful things can grow.
+</div>
+
+<script>
+/* 1. Generate Starry Night Canopy */
+for(let i=0; i<120; i++){
+    let star = document.createElement("div");
+    star.className = "star";
+    star.innerHTML = "✦";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 75 + "%";
+    star.style.fontSize = (Math.random() * 7 + 4) + "px";
+    star.style.animationDelay = (Math.random() * 4) + "s";
+    document.body.appendChild(star);
+}
+
+const messages = [
+    "You are my absolute favorite notification ❤️",
+    "You make ordinary, boring days magical ✨",
+    "Every tiny wildflower blooms for you 🌹",
+    "My heart breaks into a smile thinking of you 🥰",
+    "You are my peaceful happy place 🤍",
+    "You are the absolute best part of my day ☀️",
+    "You make this harsh life stunningly beautiful 🌸",
+    "Just thinking about you feels like warm spring 🌷"
+];
+
+/* 2. Procedural Core Engine to build the complex 3D Rose Layer Model */
+function createSingleRoseInstance(xPosition, finalHeight, sizeScale, index) {
+    const floor = document.getElementById("gardenFloor");
+    
+    let roseWrapper = document.createElement("div");
+    roseWrapper.className = "generated-rose";
+    roseWrapper.style.left = xPosition + "%";
+    roseWrapper.style.zIndex = Math.floor(finalHeight); 
+    
+    let stem = document.createElement("div");
+    stem.className = "stem-dynamic";
+    
+    let head = document.createElement("div");
+    head.className = "rose-head";
+    // Adjust height positioning to match scale size seamlessly
+    head.style.bottom = `${finalHeight - 25}px`;
+    head.style.left = `-${45}px`;
+    head.style.transform = `scale(0) rotate(${Math.random() * 60 - 30}deg)`;
+    
+    // Inject the new sophisticated structural nested petal layout
+    head.innerHTML = `
+        <div class="petal-premium p-outer-1"></div>
+        <div class="petal-premium p-outer-2"></div>
+        <div class="petal-premium p-outer-3"></div>
+        <div class="petal-premium p-outer-4"></div>
+        <div class="petal-premium p-outer-5"></div>
+        <div class="petal-premium p-mid-1"></div>
+        <div class="petal-premium p-mid-2"></div>
+        <div class="petal-premium p-mid-3"></div>
+        <div class="petal-premium p-mid-4"></div>
+        <div class="petal-premium p-mid-5"></div>
+        <div class="petal-premium p-core-1"></div>
+        <div class="petal-premium p-core-2"></div>
+        <div class="petal-premium p-core-3"></div>
+        <div class="p-center-bud"></div>
+    `;
+
+    // Dynamic placement of realistic leaves along stem track
+    if (finalHeight > 100) {
+        let leftLeaf = document.createElement("div");
+        leftLeaf.className = "leaf-premium lf-left";
+        leftLeaf.style.top = "65px";
+        stem.appendChild(leftLeaf);
+    }
+    if (finalHeight > 180) {
+        let rightLeaf = document.createElement("div");
+        rightLeaf.className = "leaf-premium lf-right";
+        rightLeaf.style.top = "130px";
+        stem.appendChild(rightLeaf);
+    }
+
+    roseWrapper.appendChild(stem);
+    roseWrapper.appendChild(head);
+    floor.appendChild(roseWrapper);
+
+    // Staggered execution logic for cinematic reveals
+    setTimeout(() => {
+        stem.style.height = finalHeight + "px";
+    }, index * 180); 
+
+    setTimeout(() => {
+        head.style.transform = `scale(${sizeScale})`;
+    }, (index * 180) + 1600);
+}
+
+/* 3. Build a Beautiful Field of 7 Varied Roses */
+function generateGardenField() {
+    const configurations = [
+        { x: 8,  height: 200, scale: 0.85 },
+        { x: 23, height: 260, scale: 1.1 },
+        { x: 36, height: 170, scale: 0.75 },
+        { x: 50, height: 290, scale: 1.25 }, // Center Hero Rose
+        { x: 64, height: 190, scale: 0.8 },
+        { x: 77, height: 240, scale: 1.05 },
+        { x: 90, height: 180, scale: 0.85 }
+    ];
+
+    configurations.forEach((config, idx) => {
+        createSingleRoseInstance(config.x, config.height, config.scale, idx);
+    });
+}
+
+function createLoveNote(){
+    let note = document.createElement("div");
+    note.className = "love-note";
+    note.innerHTML = messages[Math.floor(Math.random() * messages.length)];
+    note.style.left = (Math.random() * 60 + 10) + "%";
+    note.style.top = (Math.random() * 45 + 15) + "%";
+    document.body.appendChild(note);
+    setTimeout(() => { note.remove(); }, 4500);
+}
+
+function createButterfly(){
+    let b = document.createElement("div");
+    b.className = "butterfly";
+    b.innerHTML = "🦋";
+    b.style.left = (Math.random() * 80) + "%";
+    document.body.appendChild(b);
+    setTimeout(() => { b.remove(); }, 8000);
+}
+
+function createSparkle(){
+    let s = document.createElement("div");
+    s.className = "sparkle";
+    s.innerHTML = "✨";
+    s.style.left = (Math.random() * 95) + "%";
+    s.style.bottom = (Math.random() * 220 + 120) + "px";
+    document.body.appendChild(s);
+    setTimeout(() => { s.remove(); }, 4000);
+}
+
+/* 4. Main Timeline Pipeline Control */
+function bloomGarden(){
+    document.getElementById("btn").disabled = true;
+    
+    generateGardenField();
+
+    setTimeout(() => {
+        document.getElementById("teddy").style.bottom = "20px";
+    }, 2200);
+
+    setTimeout(() => {
+        let msg = document.getElementById("finalMessage");
+        msg.style.opacity = "1";
+        msg.style.transform = "translateY(0)";
+    }, 4200);
+
+    setInterval(createLoveNote, 2400);
+    setInterval(createButterfly, 3500);
+    setInterval(createSparkle, 200);
+}
+
+/* Continuous background rising love heart icons */
+setInterval(() => {
+    let h = document.createElement("div");
+    h.innerHTML = "❤️";
+    h.style.position = "absolute";
+    h.style.left = Math.random() * 100 + "%";
+    h.style.bottom = "-20px";
+    h.style.fontSize = (Math.random() * 16 + 10) + "px";
+    h.style.opacity = (Math.random() * 0.5 + 0.4);
+    h.style.zIndex = "5";
+
+    h.animate([
+        { transform: 'translateY(0) scale(0.6) rotate(0deg)', opacity: 1 },
+        { transform: `translateY(-850px) scale(1.4) rotate(${Math.random()*270 - 135}deg)`, opacity: 0 }
+    ], {
+        duration: Math.random() * 3000 + 7000
+    });
+
+    document.body.appendChild(h);
+    setTimeout(() => { h.remove(); }, 10000);
+}, 650);
+</script>
+
+</body>
+</html>
